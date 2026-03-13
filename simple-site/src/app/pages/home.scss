@@ -1,0 +1,101 @@
+/* Header compact */
+.overview-bar.compact {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: .75rem; margin: .25rem 0 .75rem 0;
+}
+.overview-bar.compact h1 { margin: 0; font-size: 1.1rem; }
+.bar-right { display: inline-flex; align-items: center; gap: .4rem; }
+.search { position: relative; width: 220px; }
+.search .icon {
+  position: absolute; left: 8px; top: 50%; transform: translateY(-50%); opacity: .6;
+}
+.search input {
+  width: 100%; padding: .4rem .55rem .4rem 26px;
+  border: 1px solid #e5e7eb; border-radius: 16px; outline: none; background: #fff;
+  font-size: .88rem;
+}
+.icon-btn {
+  border: 1px solid #e5e7eb; background: #fff; border-radius: 999px;
+  width: 30px; height: 30px; display: grid; place-items: center; cursor: pointer; font-size: .9rem;
+}
+.avatar img { width: 30px; height: 30px; border-radius: 999px; }
+
+/* Grid without schema panel */
+.compact-grid.no-schema {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  grid-template-areas:
+    "cards   recent"
+    "weekly  expense";
+  gap: .75rem;
+}
+
+/* Panels */
+.panel {
+  background: #fff;
+  border: 1px solid #e5e7eb; border-radius: 10px;
+  padding: .7rem; min-height: auto;
+}
+.panel.compact { padding: .6rem; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .45rem; }
+.panel-head h3 { margin: 0; font-size: .95rem; }
+
+/* Areas */
+.cards  { grid-area: cards; }
+.recent { grid-area: recent; }
+.weekly { grid-area: weekly; }
+.expense{ grid-area: expense; }
+
+/* My Cards — mini */
+.card-row.compact {
+  display: grid; grid-template-columns: 1fr 1fr; gap: .55rem;
+}
+.cc.mini {
+  border-radius: 12px; padding: .6rem; box-shadow: inset 0 8px 18px rgba(2,6,23,.04);
+}
+.cc.primary { color: #fff; background: linear-gradient(135deg, #4f46e5, #06b6d4); }
+.cc.neutral { color: #0f172a; background: #f3f4f6; }
+.cc-top { display: flex; justify-content: space-between; align-items: center; }
+.label { font-size: .68rem; opacity: .85; }
+.value { font-size: 1rem; font-weight: 700; }
+.cc-mid { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; margin: .35rem 0; }
+.cc-num { letter-spacing: 1px; font-weight: 600; font-size: .85rem; }
+.chip { font-size: 1rem; }
+
+/* Recent transactions — show few items (template uses slice:0:4) */
+.tx-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem; }
+.tx {
+  display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: .4rem;
+  border: 1px solid #e5e7eb; border-radius: 8px; padding: .45rem .5rem; background: #fff;
+}
+.tx-icon {
+  width: 30px; height: 30px; border-radius: 999px; display: grid; place-items: center; background: #f1f5f9; font-size: .85rem;
+}
+.tx-icon.positive { background: #dcfce7; }
+.tx-icon.negative { background: #e0f2fe; }
+.tx-title { font-weight: 600; font-size: .9rem; }
+.tx-sub { font-size: .8rem; }
+.tx-amt { font-weight: 700; font-size: .9rem; }
+.tx-amt.positive { color: #059669; }
+.tx-amt.negative { color: #2563eb; }
+.error { color: #b91c1c; background: #fee2e2; border: 1px solid #fecaca; padding: .3rem .45rem; border-radius: 6px; }
+
+/* Charts — shorter to avoid scroll */
+.chart-wrap.short  { position: relative; height: 180px; }
+.chart-wrap.ring   { position: relative; height: 180px; }
+.legend { display: flex; align-items: center; gap: .6rem; color: #64748b; font-size: .85rem; }
+.dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; margin-right: .2rem; }
+.dot.green { background: #10b981; }
+.dot.blue  { background: #3b82f6; }
+
+/* Responsive stack */
+@media (max-width: 980px) {
+  .compact-grid.no-schema {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "cards"
+      "recent"
+      "weekly"
+      "expense";
+  }
+}

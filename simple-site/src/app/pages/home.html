@@ -1,0 +1,131 @@
+<!-- Header bar (compact) -->
+<header class="overview-bar compact">
+  <h1>Overview</h1>
+  <div class="bar-right">
+    <div class="search">
+      <span class="icon">🔍</span>
+      <input
+        type="text"
+        placeholder="Search"
+        [ngModel]="search()"
+        (ngModelChange)="search.set($event)"
+      />
+    </div>
+    <button class="icon-btn" title="Settings">⚙️</button>
+    <button class="icon-btn" title="Notifications">🔔</button>
+    <div class="avatar">
+      https://i.pravatar.cc/36?img=65
+    </div>
+  </div>
+</header>
+
+<!-- Compact grid without the schema panel -->
+<section class="grid compact-grid no-schema">
+  <!-- My Cards (condensed) -->
+  <div class="panel cards compact">
+    <div class="panel-head">
+      <h3>My Cards</h3>
+    </div>
+
+    <div class="card-row compact">
+      <div class="cc primary mini">
+        <div class="cc-top">
+          <div>
+            <div class="label">Balance</div>
+            <div class="value">$5,756</div>
+          </div>
+          <div class="chip">💳</div>
+        </div>
+        <div class="cc-mid">
+          <div>
+            <div class="label">CARD HOLDER</div>
+            <div class="muted">Eddy Cusuma</div>
+          </div>
+          <div>
+            <div class="label">VALID THRU</div>
+            <div class="muted">12/22</div>
+          </div>
+        </div>
+        <div class="cc-num">3778 **** **** 1234</div>
+      </div>
+
+      <div class="cc neutral mini">
+        <div class="cc-top">
+          <div>
+            <div class="label">Balance</div>
+            <div class="value">$5,756</div>
+          </div>
+          <div class="chip">💳</div>
+        </div>
+        <div class="cc-mid">
+          <div>
+            <div class="label">CARD HOLDER</div>
+            <div class="muted">Eddy Cusuma</div>
+          </div>
+          <div>
+            <div class="label">VALID THRU</div>
+            <div class="muted">12/22</div>
+          </div>
+        </div>
+        <div class="cc-num">3778 **** **** 1234</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Transaction (limit to 4 rows) -->
+  <div class="panel recent compact">
+    <div class="panel-head">
+      <h3>Recent Transaction</h3>
+    </div>
+
+    <div *ngIf="db.loading()" class="muted">Loading...</div>
+    <div *ngIf="db.error()" class="error">{{ db.error() }}</div>
+
+    <ul class="tx-list" *ngIf="!db.loading() && !db.error()">
+      <li class="tx" *ngFor="let t of db.transactions() | slice:0:4">
+        <div class="tx-icon" [class.positive]="t.amount > 0" [class.negative]="t.amount < 0">
+          {{ t.amount > 0 ? '⬆️' : '⬇️' }}
+        </div>
+        <div class="tx-main">
+          <div class="tx-title">{{ t.title }}</div>
+          <div class="tx-sub muted">{{ t.date }}</div>
+        </div>
+        <div class="tx-amt" [class.positive]="t.amount > 0" [class.negative]="t.amount < 0">
+          {{ t.amount > 0 ? '+' : '-' }}${{ (t.amount > 0 ? t.amount : -t.amount) | number: '1.0-0' }}
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Weekly Activity (shorter bar chart) -->
+  <div class="panel weekly compact">
+    <div class="panel-head">
+      <h3>Weekly Activity</h3>
+      <div class="legend">
+        <span class="dot green"></span> Deposit
+        <span class="dot blue"></span> Withdraw
+      </div>
+    </div>
+    <div class="chart-wrap short">
+      <canvas
+        baseChart
+        [data]="barData()"
+        [options]="barOptions"
+        chartType="bar">
+      </canvas>
+    </div>
+  </div>
+
+  <!-- Expense Statistics (compact doughnut) -->
+  <div class="panel expense compact">
+    <div class="panel-head"><h3>Expense Statistics</h3></div>
+    <div class="chart-wrap ring">
+      <canvas
+        baseChart
+        [data]="doughnutData()"
+        [options]="doughnutOptions"
+        chartType="doughnut">
+      </canvas>
+    </div>
+  </div>
+</section>

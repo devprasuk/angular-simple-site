@@ -1,0 +1,148 @@
+/* Header */
+.cc-header {
+  display: grid;
+  grid-template-columns: auto 1px auto;
+  align-items: center;
+  gap: 16px;
+  background: #ffffffcc;
+  border: 1px solid #eef2f7;
+  border-radius: 12px;
+  padding: 10px 14px;
+  backdrop-filter: saturate(1.1) blur(6px);
+}
+.cc-title { margin: 0; font-size: 20px; font-weight: 700; color: #0f172a; }
+.cc-divider {
+  width: 1px; height: 28px; justify-self: center;
+  background-image: radial-gradient(#3b82f6 1px, transparent 1px);
+  background-size: 1px 6px; background-repeat: repeat-y; opacity: .9;
+}
+.cc-right { display: inline-flex; align-items: center; gap: 12px; justify-self: end; }
+
+.cc-search {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid #eef2f7; border-radius: 999px;
+  background: #f8fafc; padding: 8px 12px; min-width: 280px;
+}
+.cc-search:focus-within { border-color: #c7d2fe; box-shadow: 0 0 0 3px rgba(99,102,241,.15); background: #fff; }
+.cc-search-icon { opacity: .65; font-size: 16px; }
+.cc-search-input { border: none; outline: none; background: transparent; font-size: 14px; width: 100%; }
+
+.cc-icon {
+  width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center;
+  border: 1px solid #eef2f7; background: #fff; color: #334155; cursor: pointer; font-size: 16px;
+}
+.cc-icon.gear { background: linear-gradient(0deg,#fff,#fff) padding-box, radial-gradient(120% 120% at 70% 30%,#e0e7ff,#f1f5f9) border-box; }
+.cc-icon.bell { background: linear-gradient(0deg,#fff,#fff) padding-box, radial-gradient(120% 120% at 70% 30%,#ffe4e6,#f1f5f9) border-box; }
+
+.cc-avatar img { width: 36px; height: 36px; border-radius: 999px; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #eef2f7; }
+
+/* Grid layout */
+.cc-grid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  grid-template-areas:
+    "mycards mycards"
+    "expense list"
+    "add     setting";
+  gap: 14px;
+}
+.panel {
+  background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px;
+}
+.panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.panel-head h3 { margin: 0; font-size: 16px; }
+
+/* Areas */
+.mycards { grid-area: mycards; }
+.expense { grid-area: expense; }
+.list    { grid-area: list; }
+.add     { grid-area: add; }
+.setting { grid-area: setting; }
+
+/* My Cards row */
+.mycards-row {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;
+}
+.cc-card {
+  border-radius: 16px; padding: 12px; color: #fff;
+  box-shadow: 0 10px 20px rgba(2,6,23,.06) inset;
+}
+.cc-card.primary  { background: linear-gradient(135deg, #3b82f6, #0ea5e9); }
+.cc-card.gradient { background: linear-gradient(135deg, #4f46e5, #06b6d4); }
+.cc-card.neutral  { background: #f1f5f9; color: #0f172a; }
+.cc-row { display: flex; align-items: center; justify-content: space-between; }
+.cc-row.mid { margin: 6px 0; }
+.cc-label { font-size: 12px; opacity: .85; }
+.cc-balance { font-size: 22px; font-weight: 800; }
+.cc-sub { font-size: 11px; letter-spacing: .2px; }
+.cc-muted { font-size: 12px; opacity: .9; }
+.cc-number { margin-top: 6px; font-weight: 700; letter-spacing: 2px; }
+.cc-chip { font-size: 18px; }
+
+/* Expense doughnut */
+.chart-holder { position: relative; height: 220px; }
+.legend {
+  display: grid; grid-auto-flow: row; gap: 6px; margin: 8px 0 0 0;
+  list-style: none; padding: 0;
+}
+.legend .dot {
+  display: inline-block; width: 10px; height: 10px; border-radius: 999px; margin-right: 6px;
+}
+
+/* Card list */
+.list-items { display: grid; gap: 10px; }
+.list-item {
+  display: grid; grid-template-columns: auto 1fr 1fr 1fr 1fr auto; align-items: center; gap: 10px;
+  background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 12px; padding: 10px 12px;
+}
+.pill {
+  padding: 4px 8px; background: #eef2ff; border: 1px solid #e0e7ff; color: #4338ca;
+  border-radius: 999px; font-size: 12px; font-weight: 600;
+}
+.kv .k { font-size: 12px; color: #64748b; }
+.kv .v { font-weight: 600; }
+.view { color: #3b82f6; text-decoration: none; font-weight: 600; white-space: nowrap; }
+
+/* Add new card */
+.helper {
+  font-size: 13px; color: #475569; margin: 4px 0 10px 0;
+}
+.add-form .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field { display: grid; gap: 6px; }
+.field span { font-size: 13px; font-weight: 600; color: #0f172a; }
+.field input {
+  border: 1px solid #e5e7eb; border-radius: 10px; padding: 8px 10px; font-size: 14px;
+  outline: none; background: #fff;
+}
+.field input:focus { border-color: #93c5fd; box-shadow: 0 0 0 3px rgba(59,130,246,.12); }
+.btn {
+  margin-top: 10px; background: linear-gradient(135deg, #111827, #1f2937);
+  color: #fff; border: none; border-radius: 10px; padding: 8px 12px; cursor: pointer; font-weight: 700;
+}
+
+/* Card setting */
+.setting-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.setting-item {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px;
+  border: 1px solid #e5e7eb; border-radius: 12px; padding: 10px; background: #f8fafc;
+}
+.s-ico {
+  width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center;
+  border: 1px solid #e5e7eb; font-size: 16px;
+}
+.s-ico.yellow { background: #fef9c3; }
+.s-ico.violet { background: #ede9fe; }
+.s-ico.green  { background: #dcfce7; }
+.s-ico.blue   { background: #dbeafe; }
+.s-main .s-t { font-weight: 700; }
+.s-main .s-s { font-size: 12px; color: #64748b; }
+.s-arrow { color: #64748b; }
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .cc-grid { grid-template-columns: 1fr; grid-template-areas:
+    "mycards" "expense" "list" "add" "setting"; }
+  .mycards-row { grid-template-columns: 1fr; }
+  .list-item { grid-template-columns: auto 1fr; grid-auto-rows: auto; }
+}

@@ -1,0 +1,30 @@
+<nav class="nav">
+  <!-- App brand / logo -->
+  <div class="brand">
+    <span class="brand-dot"></span>
+    <strong>Simple Site</strong>
+  </div>
+
+  <span style="margin-left:auto"></span>
+
+  <!-- Hide these when on /login -->
+  <ng-container *ngIf="!router.url.startsWith('/login')">
+    <a routerLink="" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="users" routerLinkActive="active">Users</a>
+
+    <span style="margin-left: 1rem"></span>
+
+    <ng-container *ngIf="auth.isAuthenticated(); else showLogin">
+      <span class="badge">Hi, {{ auth.username() }}</span>
+      <button class="badge" (click)="onLogout()">Logout</button>
+    </ng-container>
+    <ng-template #showLogin>
+      <a routerLink="login" routerLinkActive="active">Login</a>
+    </ng-template>
+  </ng-container>
+</nav>
+
+<main class="container">
+  <router-outlet />
+</main>
+``

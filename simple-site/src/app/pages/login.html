@@ -1,0 +1,63 @@
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-brand">
+      <span class="brand-dot"></span>
+      <div class="login-title">
+        <h1>Welcome back</h1>
+        <p>Sign in to continue</p>
+      </div>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="login-form">
+      <div class="field">
+        <label for="username">Username</label>
+        <div class="input-wrap">
+          <span class="icon">📧</span>
+          <input id="username" type="text" formControlName="username" placeholder="genius@capgemini.com" />
+        </div>
+        <div class="msg">
+          <small>3–64 chars; start with a letter; letters, numbers, . _ - @ allowed</small>
+        </div>
+        <div class="error" *ngIf="form.controls['username'].touched && form.controls['username'].errors?.['policy']">
+          {{ form.controls['username'].errors?.['policy'] }}
+        </div>
+        <div class="error" *ngIf="form.controls['username'].touched && form.controls['username'].errors?.['required']">
+          Username is required
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <span class="icon">🔒</span>
+          <input id="password" type="password" formControlName="password" placeholder="••••••••" />
+        </div>
+        <div class="msg">
+          <small>8–64; include upper, lower, number, special (!@#$%^&*); no spaces</small>
+        </div>
+        <div class="error" *ngIf="form.controls['password'].touched && form.controls['password'].errors?.['policy']">
+          {{ form.controls['password'].errors?.['policy'] }}
+        </div>
+        <div class="error" *ngIf="form.controls['password'].touched && form.controls['password'].errors?.['required']">
+          Password is required
+        </div>
+      </div>
+
+      <div class="row">
+        <label class="checkbox">
+          <input type="checkbox" formControlName="remember" />
+          <span>Remember me</span>
+        </label>
+        <span class="demo-hint">
+          <code>genius@capgemini.com</code> / <code>Notsogenioius@420</code>
+        </span>
+      </div>
+
+      <div class="error" *ngIf="backendError">{{ backendError }}</div>
+
+      <button class="btn" type="submit" [disabled]="submitting">
+        {{ submitting ? 'Signing in…' : 'Sign in' }}
+      </button>
+    </form>
+  </div>
+</div>

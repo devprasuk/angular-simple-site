@@ -1,0 +1,22 @@
+<p>schema-relationship works!</p>
+<section class="card">
+  <h3>Schema Relationship</h3>
+  <div class="diagram">
+    <div class="box">
+      <div class="title">{{ rel.left.name }}</div>
+      <ul>
+        <li *ngFor="let f of rel.left.fields">{{ f }}</li>
+      </ul>
+    </div>
+    <div class="arrow">
+      <div class="kind badge">{{ rel.kind }}</div>
+      <div class="line">──────────▶</div>
+    </div>
+    <div class="box">
+      <div class="title">{{ rel.right.name }}</div>
+      <ul>
+        <li *ngFor="let f of rel.right.fields">{{ f }}</li>
+      </ul>
+    </div>
+  </div>
+</section>

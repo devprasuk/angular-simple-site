@@ -1,0 +1,235 @@
+<!-- Header (matches your Home header style) -->
+<header class="cc-header">
+  <div class="cc-left">
+    <h1 class="cc-title">Credit Cards</h1>
+  </div>
+  <div class="cc-divider" aria-hidden="true"></div>
+  <div class="cc-right">
+    <label class="cc-search" for="cc-search-input">
+      <span class="cc-search-icon">🔍</span>
+      <input
+        id="cc-search-input"
+        class="cc-search-input"
+        type="text"
+        placeholder="Search for something"
+        [ngModel]="search()"
+        (ngModelChange)="search.set($event)"
+      />
+    </label>
+
+    <button class="cc-icon gear" title="Settings">⚙️</button>
+    <button class="cc-icon bell" title="Notifications">🔔</button>
+
+    <span class="cc-avatar">
+      https://i.pravatar.cc/40?img=32
+    </span>
+  </div>
+</header>
+
+<!-- GRID -->
+<section class="cc-grid">
+  <!-- My Cards -->
+  <section class="panel mycards">
+    <div class="panel-head">
+      <h3>My Cards</h3>
+    </div>
+    <div class="mycards-row">
+      <article class="cc-card primary">
+        <div class="cc-row">
+          <div>
+            <div class="cc-label">Balance</div>
+            <div class="cc-balance">$5,756</div>
+          </div>
+          <div class="cc-chip">💳</div>
+        </div>
+        <div class="cc-row mid">
+          <div>
+            <div class="cc-sub">CARD HOLDER</div>
+            <div class="cc-muted">{{ myCards()[0]?.holder }}</div>
+          </div>
+          <div>
+            <div class="cc-sub">VALID THRU</div>
+            <div class="cc-muted">12/22</div>
+          </div>
+        </div>
+        <div class="cc-number">{{ myCards()[0]?.numberMasked }}</div>
+      </article>
+
+      <article class="cc-card gradient">
+        <div class="cc-row">
+          <div>
+            <div class="cc-label">Balance</div>
+            <div class="cc-balance">$5,756</div>
+          </div>
+          <div class="cc-chip">💳</div>
+        </div>
+        <div class="cc-row mid">
+          <div>
+            <div class="cc-sub">CARD HOLDER</div>
+            <div class="cc-muted">{{ myCards()[1]?.holder }}</div>
+          </div>
+          <div>
+            <div class="cc-sub">VALID THRU</div>
+            <div class="cc-muted">12/22</div>
+          </div>
+        </div>
+        <div class="cc-number">{{ myCards()[1]?.numberMasked }}</div>
+      </article>
+
+      <article class="cc-card neutral">
+        <div class="cc-row">
+          <div>
+            <div class="cc-label">Balance</div>
+            <div class="cc-balance">$5,756</div>
+          </div>
+          <div class="cc-chip">💳</div>
+        </div>
+        <div class="cc-row mid">
+          <div>
+            <div class="cc-sub">CARD HOLDER</div>
+            <div class="cc-muted">{{ myCards()[2]?.holder }}</div>
+          </div>
+          <div>
+            <div class="cc-sub">VALID THRU</div>
+            <div class="cc-muted">12/22</div>
+          </div>
+        </div>
+        <div class="cc-number">{{ myCards()[2]?.numberMasked }}</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Card Expense Statistics -->
+  <section class="panel expense">
+    <div class="panel-head">
+      <h3>Card Expense Statistics</h3>
+    </div>
+    <div class="chart-holder">
+      <canvas
+        baseChart
+        [data]="doughnutData()"
+        [options]="doughnutOptions"
+        chartType="doughnut">
+      </canvas>
+    </div>
+
+    <ul class="legend">
+  <li *ngFor="let l of expenseStats().labels; let i = index">
+    <span class="dot" [style.background]="colorPalette[i % colorPalette.length]"></span>
+    {{ l }}
+  </li>
+</ul>
+  </section>
+
+  <!-- Card List -->
+  <section class="panel list">
+    <div class="panel-head">
+      <h3>Card List</h3>
+    </div>
+
+    <div class="list-items">
+      <article class="list-item" *ngFor="let c of cards() | slice:0:3">
+        <div class="pill">{{ c.type }}</div>
+
+        <div class="kv">
+          <div class="k">Card Type</div>
+          <div class="v">{{ c.type }}</div>
+        </div>
+        <div class="kv">
+          <div class="k">Bank</div>
+          <div class="v">{{ c.bank }}</div>
+        </div>
+        <div class="kv">
+          <div class="k">Card Number</div>
+          <div class="v">{{ c.numberMasked }}</div>
+        </div>
+        <div class="kv">
+          <div class="k">Name on Card</div>
+          <div class="v">{{ c.holder }}</div>
+        </div>
+
+        <a class="view">View Details</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Add New Card -->
+  <section class="panel add">
+    <div class="panel-head">
+      <h3>Add New Card</h3>
+    </div>
+
+    <p class="helper">
+      Credit Card generally means a plastic card issued by Scheduled Commercial Banks assigned to a Cardholder,
+      which enables the holder to purchase goods and services on credit or cash advances.
+    </p>
+
+    <form class="add-form" (ngSubmit)="addCard()">
+      <div class="grid2">
+        <label class="field">
+          <span>Card Type</span>
+          <input type="text" placeholder="Classic" [ngModel]="newCard().type" (ngModelChange)="newCard.update(v => ({...v, type: $event}))" name="type">
+        </label>
+        <label class="field">
+          <span>Name On Card</span>
+          <input type="text" placeholder="My Cards" [ngModel]="newCard().name" (ngModelChange)="newCard.update(v => ({...v, name: $event}))" name="name">
+        </label>
+      </div>
+
+      <div class="grid2">
+        <label class="field">
+          <span>Card Number</span>
+          <input type="text" placeholder="xxxx xxxx xxxx 1234" [ngModel]="newCard().number" (ngModelChange)="newCard.update(v => ({...v, number: $event}))" name="number">
+        </label>
+        <label class="field">
+          <span>Expiration Date</span>
+          <input type="text" placeholder="25 January 2025" [ngModel]="newCard().exp" (ngModelChange)="newCard.update(v => ({...v, exp: $event}))" name="exp">
+        </label>
+      </div>
+
+      <button type="submit" class="btn">Add Card</button>
+    </form>
+  </section>
+
+  <!-- Card Setting -->
+  <section class="panel setting">
+    <div class="panel-head">
+      <h3>Card Setting</h3>
+    </div>
+
+    <ul class="setting-list">
+      <li class="setting-item">
+        <span class="s-ico yellow">🧱</span>
+        <div class="s-main">
+          <div class="s-t">Block Card</div>
+          <div class="s-s">Instantly block your card</div>
+        </div>
+        <span class="s-arrow">›</span>
+      </li>
+      <li class="setting-item">
+        <span class="s-ico violet">🔐</span>
+        <div class="s-main">
+          <div class="s-t">Change Pin Code</div>
+          <div class="s-s">Change your secret PIN</div>
+        </div>
+        <span class="s-arrow">›</span>
+      </li>
+      <li class="setting-item">
+        <span class="s-ico green">🅖</span>
+        <div class="s-main">
+          <div class="s-t">Add to Google Pay</div>
+          <div class="s-s">Add & manage your card</div>
+        </div>
+        <span class="s-arrow">›</span>
+      </li>
+      <li class="setting-item">
+        <span class="s-ico blue"></span>
+        <div class="s-main">
+          <div class="s-t">Add to Apple Pay</div>
+          <div class="s-s">Pay with your device</div>
+        </div>
+        <span class="s-arrow">›</span>
+      </li>
+    </ul>
+  </section>
+</section>
